@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gemelo Digital ESAN™ - Executive Edition</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            background: #ffffff;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.5);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #1a1a2e;
+            padding-bottom: 30px;
+        }
+        
+        h1 {
+            color: #1a1a2e;
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            font-style: italic;
+            font-weight: 300;
+        }
+        
+        .warning {
+            background: #fff9e6;
+            border-left: 5px solid #d4af37;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .warning strong {
+            color: #8b7000;
+            font-weight: 600;
+        }
+        
+        .persona-selector {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .persona-selector h3 {
+            color: #1a1a2e;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+        
+        .persona-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        
+        .persona-btn {
+            padding: 15px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+        
+        .persona-btn:hover {
+            border-color: #d4af37;
+            background: #fffef8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+        
+        .persona-btn.active {
+            border-color: #d4af37;
+            background: #fffef8;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .persona-name {
+            font-weight: 600;
+            color: #1a1a2e;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .persona-desc {
+            font-size: 11px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .upload-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px dashed #d4af37;
+        }
+        
+        .upload-section p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        
+        .btn {
+            background: #1a1a2e;
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            font-family: 'Georgia', serif;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #d4af37;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .chat-box {
+            height: 500px;
+            overflow-y: auto;
+            border: 2px solid #e9ecef;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            background: #fafafa;
+        }
+        
+        .message {
+            margin-bottom: 20px;
+            padding: 18px 22px;
+            border-radius: 12px;
+            max-width: 85%;
+            line-height: 1.7;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .user {
+            background: #1a1a2e;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .assistant {
+            background: white;
+            color: #333;
+            border: 1px solid #e9ecef;
+        }
+        
+        .professor-tag {
+            display: inline-block;
+            background: #d4af37;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            margin-right: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .input-area {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: 'Georgia', serif;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .stats {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        
+        #status {
+            margin-top: 15px;
+            font-size: 13px;
+            font-style: italic;
+        }
+        
+        .loading-dots {
+            display: inline-block;
+        }
+        
+        .loading-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d4af37;
+            margin: 0 3px;
+            animation: pulse 1.4s infinite ease-in-out;
+        }
+        
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes pulse {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 ESAN Digital Twin™</h1>
+            <p class="subtitle">Advanced Knowledge Retrieval System with Academic Persona Integration</p>
+        </div>
+        
+        <div class="warning">
+            <strong>⚠️ Technical Disclosure:</strong> This system employs architecture utilizing 
+            vector embeddings and artificial intelligence for natural language generation. 
+            The "academic persona" feature is prompt engineering overlay. <strong>This is not a genuine 
+            digital twin</strong> – it does not simulate institutional behavior, predict outcomes, or model 
+            organizational dynamics. It is semantic search with stylistic text generation.
+        </div>
+        
+        <div class="persona-selector">
+            <h3>Select Academic Persona (Pure Affectation)</h3>
+            <div class="persona-grid">
+                <div class="persona-btn active" onclick="selectPersona('coleman')" data-persona="coleman">
+                    <div class="persona-name">🇺🇸 Professor Coleman</div>
+                    <div class="persona-desc">ESAN founder, Stanford-educated, 1960s American academic gravitas</div>
+                </div>
+                <div class="persona-btn" onclick="selectPersona('british')" data-persona="british">
+                    <div class="persona-name">🇬🇧 Prof. Worthington-Smythe</div>
+                    <div class="persona-desc">Oxford-Cambridge lineage, refined British eloquence</div>
+                </div>
+                <div class="persona-btn" onclick="selectPersona('ivy')" data-persona="ivy">
+                    <div class="persona-name">🎩 Professor Harrington III</div>
+                    <div class="persona-desc">Harvard Business School, Yale undergrad, Ivy League precision</div>
+                </div>
+                <div class="persona-btn" onclick="selectPersona('technical')" data-persona="technical">
+                    <div class="persona-name">🔬 Dr. Morrison</div>
+                    <div class="persona-desc">MIT systems engineer, analytical and data-driven</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selector de API Provider -->
+        <h3 style="margin-top: 30px; color: #2c3e50; font-size: 18px;">Select AI Provider</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 25px;">
+            <label class="persona-card" style="cursor: pointer;">
+                <input type="radio" name="api" value="groq" checked style="margin-right: 10px;">
+                <div>
+                    <strong>🚀 Llama 3.1</strong><br>
+                </div>
+            </label>
+            
+            <label class="persona-card" style="cursor: pointer;">
+                <input type="radio" name="api" value="together" style="margin-right: 10px;">
+                <div>
+                    <strong>💎 Mixtral 8x7B</strong><br>
+                </div>
+            </label>
+            
+            <label class="persona-card" style="cursor: pointer;">
+                <input type="radio" name="api" value="inception" style="margin-right: 10px;">
+                <div>
+                    <strong>🔬 Mercury-2</strong><br>
+                </div>
+            </label>
+        </div>
+        
+        <div class="upload-section">
+            <p><strong>Step 1:</strong> Upload ESAN's Historical Documentation</p>
+            <input type="file" id="pdfInput" accept=".pdf" style="display:none">
+            <button class="btn" onclick="document.getElementById('pdfInput').click()">📄 Select PDF</button>
+            <button class="btn" onclick="uploadPDF()">⬆️ Process Document</button>
+            <p id="status"></p>
+        </div>
+        
+        <div class="chat-box" id="chatBox">
+            <div class="message assistant">
+                <span class="professor-tag">SYSTEM</span>
+                <strong>Welcome to the ESAN Digital Twin™</strong><br><br>
+                This system allows you to query historical documentation with selectable 
+                academic personas. Upload a PDF to begin. Each response will be generated in the style 
+                of your selected academic authority a demonstration of prompt engineering, not 
+                artificial general intelligence.
+            </div>
+        </div>
+        
+        <div class="input-area">
+            <input type="text" id="queryInput" 
+                   placeholder="Inquire about ESAN's historical foundations..." 
+                   onkeypress="if(event.key==='Enter') ask()">
+            <button class="btn" onclick="ask()">Submit Query</button>
+        </div>
+        
+        <div class="stats">
+            <strong>Architecture:</strong> Artificial intelligence | 
+            <strong>Vector DB:</strong> Vector embeddings | 
+            <strong>LLM:</strong> Together.ai (Llama 3.1 70B) | 
+            <strong>Personas:</strong> Prompt Engineering | 
+            <strong>Actual Digital Twin:</strong> ❌ No
+        </div>
+    </div>
+    
+    <script>
+        let currentPersona = 'coleman';
+        
+        function selectPersona(persona) {
+            currentPersona = persona;
+            document.querySelectorAll('.persona-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-persona="${persona}"]`).classList.add('active');
+        }
+        
+        async function uploadPDF() {
+            const input = document.getElementById('pdfInput');
+            const status = document.getElementById('status');
+            
+            if (!input.files[0]) {
+                status.innerHTML = '❌ Please select a PDF document';
+                status.style.color = '#dc3545';
+                return;
+            }
+            
+            status.innerHTML = '⏳ Processing document (30-60 seconds)...';
+            status.style.color = '#d4af37';
+            
+            const formData = new FormData();
+            formData.append('file', input.files[0]);
+            
+            try {
+                const res = await fetch('/upload', { method: 'POST', body: formData });
+                const data = await res.json();
+                status.innerHTML = `✅ ${data.chunks_processed} knowledge fragments indexed successfully`;
+                status.style.color = '#28a745';
+                
+                const box = document.getElementById('chatBox');
+                box.innerHTML += `
+                    <div class="message assistant">
+                        <span class="professor-tag">SYSTEM</span>
+                        Document successfully processed. ${data.chunks_processed} semantic chunks 
+                        have been vectorized and stored. The system is now ready for queries.
+                    </div>
+                `;
+                box.scrollTop = box.scrollHeight;
+            } catch (e) {
+                status.innerHTML = `❌ Error: ${e.message}`;
+                status.style.color = '#dc3545';
+            }
+        }
+        
+        async function ask() {
+            const input = document.getElementById('queryInput');
+            const q = input.value.trim();
+            if (!q) return;
+            
+            const box = document.getElementById('chatBox');
+            
+            box.innerHTML += `
+                <div class="message user">
+                    <strong>Your Query:</strong> ${q}
+                </div>
+            `;
+            
+            const personaNames = {
+                'coleman': 'Prof. Coleman',
+                'british': 'Prof. Worthington-Smythe',
+                'ivy': 'Prof. Harrington III',
+                'technical': 'Dr. Morrison'
+            };
+            
+            box.innerHTML += `
+                <div class="message assistant" id="loadingMsg">
+                    <span class="professor-tag">${personaNames[currentPersona]}</span>
+                    <div class="loading-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    Consulting archival sources...
+                </div>
+            `;
+            
+            input.value = '';
+            box.scrollTop = box.scrollHeight;
+            
+            try {
+                const apiProvider = document.querySelector('input[name="api"]:checked').value;
+                const res = await fetch('/ask', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({question: q, persona: currentPersona, api_provider: apiProvider})
+                });
+                const data = await res.json();
+                
+                document.getElementById('loadingMsg').outerHTML = `
+                    <div class="message assistant">
+                        <span class="professor-tag">${personaNames[currentPersona]}</span>
+                        ${data.response}
+                        <br><br>
+                        <small style="color: #999; font-size: 11px; font-style: italic;">
+                            [Response from ${data.api_used || 'Groq'} - ${data.context_used} source fragments]
+                        </small>
+                    </div>
+                `;
+            } catch (e) {
+                document.getElementById('loadingMsg').outerHTML = `
+                    <div class="message assistant">
+                        <span class="professor-tag">ERROR</span>
+                        System error: ${e.message}
+                    </div>
+                `;
+            }
+            
+            box.scrollTop = box.scrollHeight;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+﻿web: uvicorn app_con_huachaferia:app --host 0.0.0.0 --port $PORT
